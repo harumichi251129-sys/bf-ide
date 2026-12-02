@@ -1,0 +1,73 @@
+<style>
+#canvas {
+    width:480px;
+    height:256px;
+    background:#000;
+    image-rendering:pixelated;
+    border:2px solid #000;
+}
+</style>
+
+<canvas id="canvas" width="120" height="64"></canvas>
+
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<script>
+
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+function waitfor(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+
+function draw(x=10,y=10,size1=1,size2=1,color=1) {
+    if(color == 1) ctx.fillStyle = "black";
+    if(color == 0) ctx.fillStyle = "white";
+    ctx.fillRect(x,y,size1,size2);
+}
+
+function run(code) {
+    let mem = new Uint8Array(300);
+    let p = 0;
+    let pc = 0;
+
+    let x = 0;
+    let y = 0;
+    let c = 0;
+
+    while(pc < code.length) {
+        switch(code[pc]) {
+            case '>': p = (p + 1) % mem.length; break;
+            case '<': p = (p - 1 + mem.length) % mem.length; break;
+            case '+': mem[p]++; break;
+            case '-': mem[p]--; break;
+            case 'x': x = mem[p]; break;
+            case 'y': y = mem[p]; break;
+            case '.': draw(x,y,1,1,c); break;
+            case ',': break;
+            case '[':
+                if(mem[p] === 0) {
+                    let depth = 1;
+                    while(depth > 0) {
+                        pc++;
+                        if(code[pc] === '[') depth++;
+                        if(code[pc] === ']') depth--;
+                    }
+                }
+                break;
+            case ']':
+                if(mem[p] !== 0) {
+                    let depth = 1;
+                    while(depth > 0) {
+                        pc--;
+                        if(code[pc] === ']') depth++;
+                        if(code[pc] === '[') depth--;
+                    }
+                }
+                break;
+        }
+        pc++;
+    }
+}
+
+run(`++++++++[>++++[>++>+++>+++>+<<<<-]>+>+>->>+[<]<-]>>.>---.+++++++..+++.>>.<-.<.+++.------.--------.>>+.>++.`);
+</script>
