@@ -42,6 +42,7 @@ function run(code) {
             case '-': mem[p]--; break;
             case 'x': x = mem[p]; break;
             case 'y': y = mem[p]; break;
+            case 'c': c = mem[p]%2; break;
             case '.': draw(x,y,1,1,c); break;
             case ',': break;
             case '[':
@@ -69,5 +70,5 @@ function run(code) {
     }
 }
 
-run(`++++++++[>++++[>++>+++>+++>+<<<<-]>+>+>->>+[<]<-]>>.>---.+++++++..+++.>>.<-.<.+++.------.--------.>>+.>++.`);
+run(`++++++++[->++++++<]>[->+xy.<]`);
 </script>
